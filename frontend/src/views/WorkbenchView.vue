@@ -6,9 +6,12 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
-        <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
+        <button v-if="meta.key !== 'exportlog'" class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
+        <RouterLink v-if="meta.key === 'exportlog'" class="btn primary" to="/delivery">
+          打开定位交付工作台
+        </RouterLink>
         <button class="btn" data-testid="export" type="button" @click="exportRows">
           导出{{ meta.name }}清单
         </button>
@@ -50,7 +53,11 @@
           <td v-for="column in meta.fields" :key="column">{{ row[column] ?? '—' }}</td>
           <td>{{ row.status }}</td>
           <td class="row-actions">
+            <template v-if="meta.key === 'exportlog'">
+              <RouterLink class="link" to="/delivery">在定位交付工作台处理</RouterLink>
+            </template>
             <button
+              v-else
               v-for="action in meta.actions"
               :key="action"
               class="link"
@@ -90,6 +97,8 @@
       <span>共 {{ total }} 条{{ meta.name }}记录</span>
       <span v-if="errorMessage" class="error-text">{{ errorMessage }}</span>
     </footer>
+
+    <VisitDeliveryPanel v-if="meta.key === 'visit'" @notice="onDeliveryNotice" />
   </section>
 </template>
 
@@ -103,7 +112,8 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/local-service'
-import type { EntryRow } from '@/data/types'
+import type { ActionResult, EntryRow } from '@/data/types'
+import VisitDeliveryPanel from './VisitDeliveryPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
@@ -117,10 +127,19 @@ const creating = ref(false)
 const createValues = ref<Record<string, string>>({})
 const stats = computed(() => [
   { label: meta.metrics[0], value: total.value },
-  { label: meta.metrics[1], value: rows.value.filter((row) => row.status === meta.statuses[1]).length },
   {
+    // 交付记录的「待发出」对应投影行的待确认/待处理状态，统一用 pending 标记统计。
+    label: meta.metrics[1],
+    value: meta.key === 'exportlog'
+      ? rows.value.filter((row) => row.pending).length
+      : rows.value.filter((row) => row.status === meta.statuses[1]).length,
+  },
+  {
+    // 交付记录里只有全部凭据签收才算「已完成」，其余模块沿用已确认口径。
     label: meta.metrics[2],
-    value: rows.value.filter((row) => row.status === (meta.statuses.includes('已确认') ? '已确认' : meta.statuses[meta.statuses.length - 1])).length,
+    value: meta.key === 'exportlog'
+      ? rows.value.filter((row) => row.status === '已确认' && !row.pending).length
+      : rows.value.filter((row) => row.status === (meta.statuses.includes('已确认') ? '已确认' : meta.statuses[meta.statuses.length - 1])).length,
   },
 ])
 const statusSummary = computed(() =>
@@ -188,6 +207,10 @@ async function reload() {
   } catch (error) {
     if (current === requestNumber) errorMessage.value = error instanceof Error ? error.message : '业务列表读取失败'
   }
+}
+
+function onDeliveryNotice(result: ActionResult) {
+  errorMessage.value = result.message
 }
 
 onMounted(reload)

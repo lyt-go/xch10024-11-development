@@ -253,3 +253,50 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* 定位交付工作台 */
+.delivery-page .delivery-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 18px; }
+.delivery-page h3 { margin: 0 0 8px; font-size: 17px; }
+.delivery-page .hint { color: var(--muted); font-size: 12.5px; margin: 4px 0 12px; line-height: 1.6; }
+.status-banner { padding: 10px 14px; border-radius: 8px; font-size: 13px; margin: 8px 0 14px; }
+.status-banner.ok { background: #e6f4ea; color: #1e6b3a; border: 1px solid #b7dfc3; }
+.status-banner.err { background: #fdecec; color: #b42318; border: 1px solid #f3c2c2; }
+.request-form .visit-pick { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 8px 0 14px; }
+.request-form legend { font-size: 12.5px; color: var(--muted); padding: 0 6px; }
+.visit-option { display: flex; align-items: flex-start; gap: 10px; padding: 10px; border: 1px solid #e3e9e5; border-radius: 8px; margin-bottom: 8px; background: #fbfdfb; }
+.visit-option.north { border-left: 4px solid #ab6e29; }
+.visit-option .visit-main { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.visit-option .visit-main em { font-style: normal; color: var(--muted); font-size: 12px; }
+.visit-option .visit-main small { color: var(--muted); font-size: 11.5px; }
+.coord-chip { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; background: #eef2f7; border-radius: 999px; padding: 3px 10px; white-space: nowrap; align-self: center; }
+.coord-chip.empty { background: #f4f4f5; color: var(--muted); }
+.request-block { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; background: #fbfdfb; }
+.request-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.meta-line { color: var(--muted); font-size: 12.5px; margin-left: 8px; }
+.scope-list { margin: 10px 0; padding-left: 18px; font-size: 13px; line-height: 1.9; }
+.tag { display: inline-block; background: #eef2f7; border-radius: 999px; padding: 2px 9px; font-size: 11.5px; margin: 0 4px; }
+.north-tag { background: #f6ead9; color: #8a5318; }
+.package-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 12px; background: #fff; }
+.package-box[data-status="aborted"] { background: #fcf6f6; border-color: #eccaca; }
+.package-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.package-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 12px 0; }
+.package-facts dt { font-size: 11.5px; color: var(--muted); }
+.package-facts dd { margin: 2px 0 0; font-size: 13px; }
+.state-pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 11.5px; margin-left: 8px; background: #eef2f7; color: #334155; }
+.state-pill.draft { background: #fef3c7; color: #92600a; }
+.state-pill.sent { background: #dbeafe; color: #1d4ed8; }
+.state-pill.done { background: #dcfce7; color: #166534; }
+.state-pill.partial { background: #ffedd5; color: #c2410c; }
+.state-pill.aborted { background: #fee2e2; color: #b91c1c; }
+.state-pill.待签收 { background: #fef3c7; color: #92600a; }
+.state-pill.已签收 { background: #dcfce7; color: #166534; }
+.state-pill.已退回 { background: #fee2e2; color: #b91c1c; }
+.item-table { margin-top: 8px; }
+.item-table .err { display: block; margin-top: 2px; }
+.link.danger { color: #b42318; }
+.link:disabled, .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.sign-panel .sign-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; background: #fbfdfb; flex-wrap: wrap; }
+.sign-meta { display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 720px) {
+  .request-head, .package-head, .sign-line { flex-direction: column; align-items: stretch; }
+}
